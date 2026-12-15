@@ -97,4 +97,47 @@ class _NewsScreenState extends State<NewsScreen> {
                       return Card(
                         color: const Color(0xFF161F30),
                         margin: const EdgeInsets.only(bottom: 12),
-                        shape: RoundedRectangleBorder
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                (item['source'] ?? 'HABER')
+                                    .toString()
+                                    .toUpperCase(),
+                                style: const TextStyle(
+                                    color: Colors.cyanAccent,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                item['headline'] ?? '',
+                                style: const TextStyle(
+                                    fontSize: 16, fontWeight: FontWeight.w600),
+                              ),
+                              if ((item['summary'] ?? '')
+                                  .toString()
+                                  .isNotEmpty) ...[
+                                const SizedBox(height: 8),
+                                Text(
+                                  item['summary'],
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                      color: Colors.grey[400], fontSize: 13),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+    );
+  }
+}
